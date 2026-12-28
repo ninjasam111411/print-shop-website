@@ -240,7 +240,7 @@
 <header class="site">
   <h1>Sam's 3D Print Shop</h1>
   <p>Desk helpers, gifts and fidgets. Made from PLA.</p>
-  <p class="version">Version 4 &middot; 28 December 2026</p>
+  <p class="version">Version 5 &middot; 28 December 2026</p>
 </header>
 
 <main>
@@ -251,7 +251,7 @@
 
 <footer class="site">
   <p>All items are made from PLA plastic. No glue, screws or tools are needed to use them.</p>
-  <p>Prices are in US dollars. Sizes are width &times; depth &times; height in mm. The second photo on each card shows how each size is measured.</p>
+  <p>Prices are in US dollars. Sizes are width &times; depth &times; height in mm. The second photo on each card shows how each size is measured. The third photo shows how to use the item.</p>
 </footer>
 
 <script>
@@ -267,155 +267,155 @@ const CATEGORIES = [
 const MODELS = [
   // ---------- Desk Organizer ----------
   {
-    name: "Cord Tray", cat: "desk-organizer", photos: ["desk-organizer-cord-tray.png", "desk-organizer-cord-tray-size.png"],
+    name: "Cord Tray", cat: "desk-organizer", photos: ["desk-organizer-cord-tray.png", "desk-organizer-cord-tray-size.png", "desk-organizer-cord-tray-howto.png"],
     price: "$8", size: "202 × 170 × 24 mm",
     desc: "Stop digging through a drawer of tangled cables. Two rows of nine flexible slots grip each coiled cable, and the tray slides onto the other trays in the set to make one tidy desk unit."
   },
   {
-    name: "Charger Tray", cat: "desk-organizer", photos: ["desk-organizer-charger-tray.png", "desk-organizer-charger-tray-size.png"],
+    name: "Charger Tray", cat: "desk-organizer", photos: ["desk-organizer-charger-tray.png", "desk-organizer-charger-tray-size.png", "desk-organizer-charger-tray-howto.png"],
     price: "$8", size: "157.6 × 133.4 × 36.8 mm",
     desc: "Wall chargers roll around in a drawer until you need one. This tray keeps two large and two small chargers upright in bays that grip each one, and it slides onto the other trays in the set."
   },
   {
-    name: "Portable Tray", cat: "desk-organizer", photos: ["desk-organizer-portable-tray.png", "desk-organizer-portable-tray-size.png"],
+    name: "Portable Tray", cat: "desk-organizer", photos: ["desk-organizer-portable-tray.png", "desk-organizer-portable-tray-size.png", "desk-organizer-portable-tray-howto.png"],
     price: "$6", size: "153.8 × 178.4 × 24.8 mm",
     desc: "Keep power banks and portable chargers in one place instead of loose in a bag or drawer. Two flat pockets with flexible fingers hold each one, and the tray slides onto the other trays in the set."
   },
 
   // ---------- Bee & Honey ----------
   {
-    name: "Bee Keychain", cat: "bee-honey", photos: ["bee-keychain.png", "bee-keychain-size.png"],
+    name: "Bee Keychain", cat: "bee-honey", photos: ["bee-keychain.png", "bee-keychain-size.png", "bee-keychain-howto.png"],
     price: "$5", size: "50 × 37.5 × 3.6 mm",
     desc: "A small bee charm for keys, a backpack or a jar of honey. The raised bee has stripes, wings and a smile, with a hole in the tail loop for a keyring."
   },
   {
-    name: "Bee Kind Honeycomb Desk Sign", cat: "bee-honey", photos: ["bee-kind-honeycomb-desk-sign.png", "bee-kind-honeycomb-desk-sign-size.png"],
+    name: "Bee Kind Honeycomb Desk Sign", cat: "bee-honey", photos: ["bee-kind-honeycomb-desk-sign.png", "bee-kind-honeycomb-desk-sign-size.png", "bee-kind-honeycomb-desk-sign-howto.png"],
     price: "$8", size: "92 × 28 × 56 mm",
     desc: "A cheerful sign for a desk, shelf or honey display. It stands on its own and reads “BEE KIND” over “HONEY SHOP”, with a small bee and honeycomb cells."
   },
   {
-    name: "Bee Bookmark", cat: "bee-honey", photos: ["bee-bookmark.png", "bee-bookmark-size.png"],
+    name: "Bee Bookmark", cat: "bee-honey", photos: ["bee-bookmark.png", "bee-bookmark-size.png", "bee-bookmark-howto.png"],
     price: "$5", size: "40 × 140 × 3 mm",
     desc: "Keep your place in a book with a small bee bookmark. It has rounded corners, a raised bee and a hole for a tassel or ribbon, so it makes a neat little gift for a reader."
   },
   {
-    name: "Honeycomb Desk Tray", cat: "bee-honey", photos: ["honeycomb-desk-tray.png", "honeycomb-desk-tray-size.png"],
+    name: "Honeycomb Desk Tray", cat: "bee-honey", photos: ["honeycomb-desk-tray.png", "honeycomb-desk-tray-size.png", "honeycomb-desk-tray-howto.png"],
     price: "$5", size: "96 × 83.1 × 18 mm",
     desc: "A catch-all tray for keys, coins, paper clips and sticky notes. The raised honeycomb floor stops small items from sliding around."
   },
   {
-    name: "Honey Gift Tag", cat: "bee-honey", photos: ["honey-gift-tag.png", "honey-gift-tag-size.png"],
+    name: "Honey Gift Tag", cat: "bee-honey", photos: ["honey-gift-tag.png", "honey-gift-tag-size.png", "honey-gift-tag-howto.png"],
     price: "$5", size: "84 × 72.8 × 3 mm",
     desc: "Give a jar of honey or a gift box a finished look. This hexagon tag has a raised bee, a hole for a string and smooth space to write a name."
   },
 
   // ---------- Desk & Office ----------
   {
-    name: "Custom Desk Nameplate", cat: "desk-office", photos: ["custom-desk-nameplate.png", "custom-desk-nameplate-size.png"],
+    name: "Custom Desk Nameplate", cat: "desk-office", photos: ["custom-desk-nameplate.png", "custom-desk-nameplate-size.png", "custom-desk-nameplate-howto.png"],
     price: "$7", size: "164 × 26 × 48.8 mm",
     desc: "A clean, personal name sign for your desk. The frame sits in a low leaning stand and shows your name through the window; any name up to about 14 letters works."
   },
   {
-    name: "Mini Desk Sign Set", cat: "desk-office", photos: ["mini-desk-sign-set.png", "mini-desk-sign-set-size.png"],
+    name: "Mini Desk Sign Set", cat: "desk-office", photos: ["mini-desk-sign-set.png", "mini-desk-sign-set-size.png", "mini-desk-sign-set-howto.png"],
     price: "$14", size: "55 × 64 × 100 mm each",
     desc: "Say what you need without a word. This set of four tent signs reads Do Not Disturb, In a Meeting and Back Soon, plus one blank sign for your own message."
   },
   {
-    name: "Angled Desk Phone Stand", cat: "desk-office", photos: ["angled-desk-phone-stand.png", "angled-desk-phone-stand-size.png"],
+    name: "Angled Desk Phone Stand", cat: "desk-office", photos: ["angled-desk-phone-stand.png", "angled-desk-phone-stand-size.png", "angled-desk-phone-stand-howto.png"],
     price: "$7", size: "78 × 64 × 80 mm",
     desc: "Keep your phone upright on your desk for calls and notifications. The phone leans back at an easy angle, and a notch in the lip lets the charging cable through."
   },
   {
-    name: "Office and Nature Coaster Set", cat: "desk-office", photos: ["office-and-nature-coaster-set.png", "office-and-nature-coaster-set-size.png"],
+    name: "Office and Nature Coaster Set", cat: "desk-office", photos: ["office-and-nature-coaster-set.png", "office-and-nature-coaster-set-size.png", "office-and-nature-coaster-set-howto.png"],
     price: "$13", size: "84 × 84 × 3.2 mm each",
     desc: "Protect your desk from hot mugs and rings. This set of four round coasters has a raised rim and four line-art icons: a coffee cup, a leaf, a sun and a mountain."
   },
   {
-    name: "Fluted Pen Cup", cat: "desk-office", photos: ["fluted-pen-cup.png", "fluted-pen-cup-size.png"],
+    name: "Fluted Pen Cup", cat: "desk-office", photos: ["fluted-pen-cup.png", "fluted-pen-cup-size.png", "fluted-pen-cup-howto.png"],
     price: "$10", size: "62.6 × 60.1 × 82 mm",
     desc: "Keep pens, pencils and markers together instead of scattered across the desk. The open top and ten soft flutes make it easy to grab what you need, and it holds a small pair of scissors too."
   },
   {
-    name: "Business Card Holder", cat: "desk-office", photos: ["business-card-holder.png", "business-card-holder-size.png"],
+    name: "Business Card Holder", cat: "desk-office", photos: ["business-card-holder.png", "business-card-holder-size.png", "business-card-holder-howto.png"],
     price: "$6", size: "100 × 64 × 16 mm",
     desc: "Keep a stack of business cards neat and ready to hand out. The tray holds standard 90 × 54 mm cards, and a snap-in accent bar keeps them in place and adds a pop of color."
   },
   {
-    name: "Memo Clip Stand", cat: "desk-office", photos: ["memo-clip-stand.png", "memo-clip-stand-size.png"],
+    name: "Memo Clip Stand", cat: "desk-office", photos: ["memo-clip-stand.png", "memo-clip-stand-size.png", "memo-clip-stand-howto.png"],
     price: "$5", size: "70 × 34 × 46 mm",
     desc: "Show a to-do list, a memo or a small photo where you can see it. The sprung clip grips 1 to 2.5 mm of paper and holds it upright on a low rounded base."
   },
   {
-    name: "Sticky Note Tray", cat: "desk-office", photos: ["sticky-note-tray.png", "sticky-note-tray-size.png"],
+    name: "Sticky Note Tray", cat: "desk-office", photos: ["sticky-note-tray.png", "sticky-note-tray-size.png", "sticky-note-tray-howto.png"],
     price: "$17", size: "96 × 96 × 12.5 mm",
     desc: "Give your sticky notes and your pen one tidy spot. The tray holds one 3-inch sticky note pad, and a drop-in pen rest keeps your pen at hand."
   },
   {
-    name: "Drawer Organizer Tray", cat: "desk-office", photos: ["drawer-organizer-tray.png", "drawer-organizer-tray-size.png"],
+    name: "Drawer Organizer Tray", cat: "desk-office", photos: ["drawer-organizer-tray.png", "drawer-organizer-tray-size.png", "drawer-organizer-tray-howto.png"],
     price: "$10", size: "154 × 86 × 20 mm",
     desc: "Turn a messy drawer into two tidy bins. One side fits a sticky note pad and the other holds pens, cables, clips or a phone, with a thumb scoop that makes both easy to reach."
   },
   {
-    name: "Honeycomb Name Sign", cat: "desk-office", photos: ["honeycomb-name-sign.png", "honeycomb-name-sign-size.png"],
+    name: "Honeycomb Name Sign", cat: "desk-office", photos: ["honeycomb-name-sign.png", "honeycomb-name-sign-size.png", "honeycomb-name-sign-howto.png"],
     price: "$7", size: "104 × 37.6 × 108 mm",
     desc: "A bold name sign for a desk, shelf or door. The hexagon frame stands on a low base and shows your name plate in honeycomb style; any name up to about 14 letters works."
   },
 
   // ---------- Desk Tidy & Fidget ----------
   {
-    name: "Desk Cable Tidy", cat: "desk-tidy-fidget", photos: ["desk-cable-tidy.png", "desk-cable-tidy-size.png"],
+    name: "Desk Cable Tidy", cat: "desk-tidy-fidget", photos: ["desk-cable-tidy.png", "desk-cable-tidy-size.png", "desk-cable-tidy-howto.png"],
     price: "$10", size: "90 × 40 × 22 mm",
     desc: "Stop small charging cables from sliding off the desk. Five flexible slots grip coiled earbud, USB-C and charger cables, so each one stays where you can find it."
   },
   {
-    name: "Foldable Phone and Tablet Stand", cat: "desk-tidy-fidget", photos: ["foldable-phone-and-tablet-stand.png", "foldable-phone-and-tablet-stand-size.png"],
+    name: "Foldable Phone and Tablet Stand", cat: "desk-tidy-fidget", photos: ["foldable-phone-and-tablet-stand.png", "foldable-phone-and-tablet-stand-size.png", "foldable-phone-and-tablet-stand-howto.png"],
     price: "$5", size: "80 × 97 × 59.7 mm",
     desc: "Prop up a phone or small tablet at your desk or kitchen counter. The stand has two viewing angles, snaps together with no glue or screws, and folds flat to fit in a bag."
   },
   {
-    name: "Spiral Cone Fidget", cat: "desk-tidy-fidget", photos: ["spiral-cone-fidget.png", "spiral-cone-fidget-size.png"],
+    name: "Spiral Cone Fidget", cat: "desk-tidy-fidget", photos: ["spiral-cone-fidget.png", "spiral-cone-fidget-size.png", "spiral-cone-fidget-howto.png"],
     price: "$5", size: "33.6 × 33.2 × 59.4 mm",
     desc: "Something to roll between your palms during a long call or a quiet minute. The cone has three spiral ridges that feel good in the hand and sits neatly on a desk."
   },
   {
-    name: "Keyring Spinner Ring", cat: "desk-tidy-fidget", photos: ["keyring-spinner-ring.png", "keyring-spinner-ring-size.png"],
+    name: "Keyring Spinner Ring", cat: "desk-tidy-fidget", photos: ["keyring-spinner-ring.png", "keyring-spinner-ring-size.png", "keyring-spinner-ring-howto.png"],
     price: "$9", size: "57 × 46 × 17.6 mm",
     desc: "A fidget you can take anywhere. The cone rotor spins inside the ring and cannot fall out, and the tab has a hole for a keyring or lanyard."
   },
   {
-    name: "Gear Fidget Pair", cat: "desk-tidy-fidget", photos: ["gear-fidget-pair.png", "gear-fidget-pair-size.png"],
+    name: "Gear Fidget Pair", cat: "desk-tidy-fidget", photos: ["gear-fidget-pair.png", "gear-fidget-pair-size.png", "gear-fidget-pair-howto.png"],
     price: "$5", size: "76.3 × 45.9 × 13 mm",
     desc: "Two meshing gears to turn in your fingers. Turn one knob and the other gear turns with it, in two contrasting colors that look good on a desk."
   },
   {
-    name: "Ratchet Clicker Fidget", cat: "desk-tidy-fidget", photos: ["ratchet-clicker-fidget.png", "ratchet-clicker-fidget-size.png"],
+    name: "Ratchet Clicker Fidget", cat: "desk-tidy-fidget", photos: ["ratchet-clicker-fidget.png", "ratchet-clicker-fidget-size.png", "ratchet-clicker-fidget-howto.png"],
     price: "$5", size: "50 × 50 × 16 mm",
     desc: "A little click in your hand helps you focus. Turn the knob and the wheel clicks once per tooth in both directions, while the ring body stays in your palm."
   },
   {
-    name: "Earbud Snap Case", cat: "desk-tidy-fidget", photos: ["earbud-snap-case.png", "earbud-snap-case-size.png"],
+    name: "Earbud Snap Case", cat: "desk-tidy-fidget", photos: ["earbud-snap-case.png", "earbud-snap-case-size.png", "earbud-snap-case-howto.png"],
     price: "$5", size: "58 × 42 × 25 mm",
     desc: "Keep wired earbuds, a small charger or a USB drive safe in a bag or drawer. The lid clicks onto the base, and a thumb scoop makes it easy to open."
   },
   {
-    name: "SD Card Desk Holder", cat: "desk-tidy-fidget", photos: ["sd-card-desk-holder.png", "sd-card-desk-holder-size.png"],
+    name: "SD Card Desk Holder", cat: "desk-tidy-fidget", photos: ["sd-card-desk-holder.png", "sd-card-desk-holder-size.png", "sd-card-desk-holder-howto.png"],
     price: "$5", size: "78 × 38 × 9 mm",
     desc: "Keep camera cards in one spot instead of loose in a drawer. The holder stands five full-size SD cards and three microSD cards upright, with wide slot tops so each card drops in easily."
   },
   {
-    name: "Clip Dish", cat: "desk-tidy-fidget", photos: ["clip-dish.png", "clip-dish-size.png"],
+    name: "Clip Dish", cat: "desk-tidy-fidget", photos: ["clip-dish.png", "clip-dish-size.png", "clip-dish-howto.png"],
     price: "$8", size: "84 × 54 × 16 mm",
     desc: "Give paper clips, binder clips and pushpins a proper home. A drop-in insert splits the dish into three sections, and a front thumb scoop makes them easy to pick up."
   },
 
   // ---------- Tools ----------
   {
-    name: "Hand-Crank Filament Transfer Winder", cat: "tools", photos: ["filament-winder.png", "filament-winder-size.png"],
+    name: "Hand-Crank Filament Transfer Winder", cat: "tools", photos: ["filament-winder.png", "filament-winder-size.png", "filament-winder-howto.png"],
     price: "$22", size: "307 × 144.6 × 240 mm",
     desc: "Move filament from a full spool to an empty spool without tangles. Turn the hand crank and the guide roller winds it onto the take-up spool; every part snaps together with no bolts or glue (spools and filament not included)."
   },
   {
-    name: "Double Toggle Switch Bridge", cat: "tools", photos: ["switch-cover.png", "switch-cover-size.png"],
+    name: "Double Toggle Switch Bridge", cat: "tools", photos: ["switch-cover.png", "switch-cover-size.png", "switch-cover-howto.png"],
     price: "$5", size: "42 × 21.8 × 12 mm",
     desc: "Flip one switch and the other moves with it. This one-piece cover snaps over two side-by-side toggle switches and joins them, with no screws, glue or wiring needed."
   }
@@ -430,7 +430,7 @@ function esc(s) {
 function cardHTML(m) {
   const n = m.photos.length;
   const slides = m.photos.map((p, i) =>
-    `<div class="slide${i === 0 ? " plain" : ""}"><img src="images/${esc(p)}" alt="${esc(i === 0 ? m.name : m.name + ", size " + m.size)}" width="900" height="675" loading="lazy" decoding="async"></div>`
+    `<div class="slide${i === 0 ? " plain" : ""}"><img src="images/${esc(p)}" alt="${esc(i === 0 ? m.name : i === 1 ? m.name + ", size " + m.size : m.name + ", how to use")}" width="900" height="675" loading="lazy" decoding="async"></div>`
   ).join("");
   const dots = m.photos.map((_, i) =>
     `<button type="button" class="dot" data-i="${i}" aria-label="Photo ${i + 1} of ${n}"${i === 0 ? ' aria-current="true"' : ""}></button>`
