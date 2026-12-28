@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam's 3D Print Designs</title>
+<meta name="description" content="All of Sam's 3D print designs in one gallery.">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1d232b;
+    --muted: #5d6875;
+    --line: #e3e7ec;
+    --accent: #c9761a;
+    --accent-soft: #fdf1e2;
+    --hold: #4f6b91;
+    --hold-soft: #edf2f8;
+    --ok: #2f7a55;
+    --ok-soft: #e6f4ec;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header.site {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 16px 14px;
+    text-align: center;
+  }
+  header.site h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+    letter-spacing: -0.02em;
+  }
+  header.site p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px 12px 40px; }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 6px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip span { color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .chip[aria-pressed="true"] span { color: #c8d0d9; }
+  .count { color: var(--muted); font-size: 0.84rem; margin: 4px 2px 12px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(20, 30, 40, 0.04);
+  }
+  .card[hidden] { display: none; }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(180deg, #fbfcfd 0%, #f1f4f8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    position: relative;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 6px 8px rgba(20, 30, 40, 0.14));
+  }
+  .card.hold .thumb {
+    background: linear-gradient(180deg, #f7f9fc 0%, #e8eef6 100%);
+  }
+  .card.hold .thumb img { opacity: 0.92; }
+  .onhold-flag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--hold);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .badge.pla { background: var(--accent-soft); color: var(--accent); }
+  .badge.petg { background: var(--hold-soft); color: var(--hold); }
+  .badge.mixed { background: var(--ok-soft); color: var(--ok); }
+  .badge.active { background: var(--ok-soft); color: var(--ok); }
+  .badge.hold { background: var(--hold); color: #fff; }
+  .card h2 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .cat {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #3d4752;
+    flex: 1;
+  }
+  .note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--hold);
+    background: var(--hold-soft);
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin: 2px 0 0;
+  }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; font-weight: 600; text-align: right; }
+  footer.site {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 14px 34px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  footer.site p { margin: 6px 0; }
+  @media (max-width: 420px) {
+    main { padding-left: 10px; padding-right: 10px; }
+    .grid { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>Sam's 3D Print Designs</h1>
+  <p>Every model designed so far in the print shop.</p>
+</header>
+
+<main>
+  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="site">
+  <p><strong>On hold:</strong> PETG items are on hold for now. Their cards are marked ON HOLD.</p>
+  <p><strong>About the numbers:</strong> Print times, filament weights and prices come from the design files. They are estimates, and prices are guesses in USD. Blank fields are not in the files yet.</p>
+  <p>Pictures are made from the model STL files. Preview pictures for the filament winder and switch cover come from their own preview images.</p>
+</footer>
+
+<script>
+const CATEGORIES = [
+  { id: "all", label: "All" },
+  { id: "desk-organizer", label: "Desk Organizer" },
+  { id: "bee-honey", label: "Bee & Honey" },
+  { id: "desk-office", label: "Desk Office" },
+  { id: "desk-tidy-fidget", label: "Desk Tidy & Fidget" },
+  { id: "tools", label: "Tools" },
+  { id: "honey-helpers", label: "Honey Helpers (On Hold)" }
+];
+
+const MODELS = [
+  // ---------- Desk Organizer ----------
+  {
+    name: "Cord Tray", cat: "desk-organizer", img: "desk-organizer-cord-tray.png",
+    desc: "One of 3 interlocking trays. Two rows of 9 snap slots hold 12 to 15 mm cable coils. A dovetail joint slides it onto the other trays.",
+    size: "197 × 170 × 24 mm", weight: "161–175 g per tray", filament: "PLA or PETG", status: "active"
+  },
+  {
+    name: "Charger Tray", cat: "desk-organizer", img: "desk-organizer-charger-tray.png",
+    desc: "Interlocking tray with 2 big bays and 2 small bays for wall chargers. Flexible snap fingers in the front and back walls grip each charger.",
+    size: "152.6 × 133.4 × 36.8 mm", weight: "161–175 g per tray", filament: "PLA or PETG", status: "active"
+  },
+  {
+    name: "Portable Tray", cat: "desk-organizer", img: "desk-organizer-portable-tray.png",
+    desc: "Interlocking tray with 2 flat pockets for portable chargers. Flexible snap fingers hold each one in place.",
+    size: "148.8 × 178.4 × 24.8 mm", weight: "161–175 g per tray", filament: "PLA or PETG", status: "active"
+  },
+
+  // ---------- Bee & Honey ----------
+  {
+    name: "Bee Keychain", cat: "bee-honey", img: "bee-keychain.png",
+    desc: "Side-view bee with raised stripes, wings, eye and smile. It has a keyring hole through the round tail loop.",
+    size: "50 × 37.5 × 3.6 mm", time: "20 min", weight: "3.5 g", price: "$5", filament: "PLA", status: "active"
+  },
+  {
+    name: "Bee Kind Honeycomb Desk Sign", cat: "bee-honey", img: "bee-kind-honeycomb-desk-sign.png",
+    desc: "Self-standing wedge sign. The raised text reads “BEE KIND” over “HONEY SHOP”, with a small bee and three hex cells.",
+    size: "92 × 28 × 56 mm", time: "1 h 45 min", weight: "29 g", price: "$12", filament: "PLA", status: "active"
+  },
+  {
+    name: "Bee Bookmark", cat: "bee-honey", img: "bee-bookmark.png",
+    desc: "Thin flat bookmark with rounded corners, a tassel hole and a raised side-view bee.",
+    size: "40 × 140 × 3.0 mm", time: "1 h", weight: "13 g", price: "$7", filament: "PLA", status: "active"
+  },
+  {
+    name: "Honeycomb Wall Hook", cat: "bee-honey", img: "honeycomb-wall-hook.png",
+    desc: "Rounded hex wall plate with a raised hex border and one chunky peg that points up and out at 55°. Sticks on with tape or a command strip.",
+    size: "72 × 62.9 × 27.6 mm", time: "50 min", weight: "14 g", price: "$8", filament: "PLA", status: "active"
+  },
+  {
+    name: "Bee Honeycomb Fridge Magnet", cat: "bee-honey", img: "bee-honeycomb-fridge-magnet.png",
+    desc: "Hex honeycomb tile with a raised bee. The back has two pockets for 6 × 2 mm round magnets.",
+    size: "80 × 69.3 × 4.0 mm", time: "45 min", weight: "12 g", price: "$6", filament: "PLA", status: "active"
+  },
+  {
+    name: "Honeycomb Desk Tray", cat: "bee-honey", img: "honeycomb-desk-tray.png",
+    desc: "Hex catch-all tray with a raised honeycomb floor that keeps small parts from sliding.",
+    size: "96 × 83.1 × 18 mm", time: "2 h", weight: "21 g", price: "$10", filament: "PLA", status: "active"
+  },
+  {
+    name: "Honey Gift Tag", cat: "bee-honey", img: "honey-gift-tag.png",
+    desc: "Hex gift tag with a string hole, a raised hex border and a raised bee. Smooth space around the bee for a name.",
+    size: "84 × 72.8 × 3.0 mm", time: "40 min", weight: "11 g", price: "$5", filament: "PLA", status: "active"
+  },
+  {
+    name: "Honeycomb Coaster", cat: "bee-honey", img: "honeycomb-coaster.png",
+    desc: "Round coaster with deep hex cells and a raised rim that catch drips. PETG or another food-safe filament only.",
+    size: "94 × 94 × 3.6 mm", time: "1 h", weight: "16 g", price: "$8", filament: "PETG", status: "hold",
+    note: "PETG only. On hold for now."
+  },
+  {
+    name: "Honey Dipper Rest", cat: "bee-honey", img: "honey-dipper-rest.png",
+    desc: "Small drip dish with two upright cradles and a honeycomb floor. The cradles hold the dipper head above the dish so drips land in it.",
+    size: "88 × 56 × 34 mm", time: "1 h 30 min", weight: "21 g", price: "$12", filament: "PETG", status: "hold",
+    note: "PETG only. On hold for now."
+  },
+  {
+    name: "Honeycomb Desk Planter", cat: "bee-honey", img: "honeycomb-desk-planter.png",
+    desc: "Hex pot with honeycomb cells on all six sides, four drain holes and a separate hex drip tray.",
+    size: "Pot 66 × 57 × 55 mm; tray 72 × 62 × 9 mm", time: "3 h 10 min", weight: "38 g", price: "$15", filament: "PETG", status: "hold",
+    note: "PETG only. On hold for now."
+  },
+
+  // ---------- Desk Office ----------
+  {
+    name: "Custom Desk Nameplate", cat: "desk-office", img: "custom-desk-nameplate.png",
+    desc: "Open frame, leaning stand and name card. The name is a setting in the source file. The sample card says ALEX.",
+    size: "164 × 26 × 49 mm assembled", time: "1 h 10 min (3 parts)", weight: "39.5 g total", price: "$18", filament: "PLA", status: "active"
+  },
+  {
+    name: "Mini Desk Sign Set", cat: "desk-office", img: "mini-desk-sign-set.png",
+    desc: "Four A-frame tent signs: Do Not Disturb, In a Meeting, Back Soon and one blank sign for your own text.",
+    size: "238 × 64 × 100 mm plate (4 signs)", time: "2 h 45 min (set of 4)", weight: "88.8 g the set", price: "$24 per set", filament: "PLA", status: "active"
+  },
+  {
+    name: "Angled Desk Phone Stand", cat: "desk-office", img: "angled-desk-phone-stand.png",
+    desc: "One-piece stand. The phone leans back 18°, and a notch in the lip lets a charging cable pass through.",
+    size: "78 × 64 × 80 mm", time: "1 h 11 min", weight: "43.5 g", price: "$16", filament: "PLA", status: "active"
+  },
+  {
+    name: "Office and Nature Coaster Set", cat: "desk-office", img: "office-and-nature-coaster-set.png",
+    desc: "Four round coasters with original line-art icons: coffee cup, leaf, sun and mountain. Each has a raised rim and an engraved icon.",
+    size: "84 mm each; 176 × 176 mm plate (4 coasters)", time: "1 h 37 min (set of 4)", weight: "54.4 g the set", price: "$18 per set", filament: "PLA", status: "active"
+  },
+  {
+    name: "Fluted Pen Cup", cat: "desk-office", img: "fluted-pen-cup.png",
+    desc: "Open-top cup with ten soft vertical flutes. Fits pens, pencils, markers and a small pair of scissors.",
+    size: "62.6 × 60.1 × 82 mm", time: "53 min", weight: "27.3 g", price: "$12", filament: "PLA", status: "active"
+  },
+  {
+    name: "Business Card Holder", cat: "desk-office", img: "business-card-holder.png",
+    desc: "Two-color tray for standard 90 × 54 mm business cards. A separate accent bar snaps in as the card stop.",
+    size: "100 × 64 × 16 mm assembled", time: "46 min (both parts)", weight: "26.5 g both parts", price: "$14", filament: "PLA", status: "active"
+  },
+  {
+    name: "Memo Clip Stand", cat: "desk-office", img: "memo-clip-stand.png",
+    desc: "Two-color stand with a low rounded base and a U-shaped spring clip for memos, to-do cards or small photos.",
+    size: "70 × 34 × 46 mm assembled", time: "28 min (both parts)", weight: "14.0 g both parts", price: "$12", filament: "PLA", status: "active"
+  },
+  {
+    name: "Sticky Note Tray", cat: "desk-office", img: "sticky-note-tray.png",
+    desc: "Two-color tray for one 3-inch sticky note pad and one pen. The separate pen rest drops into the front deck.",
+    size: "96 × 96 × 12.5 mm assembled", time: "58 min (both parts)", weight: "35.4 g both parts", price: "$16", filament: "PLA", status: "active"
+  },
+  {
+    name: "Drawer Organizer Tray", cat: "desk-office", img: "drawer-organizer-tray.png",
+    desc: "Two-bin tray for a desk drawer. The left bin fits a sticky note pad; the right bin holds pens, cables, clips or a phone.",
+    size: "154 × 86 × 20 mm", time: "1 h 6 min", weight: "43.8 g", price: "$16", filament: "PLA", status: "active"
+  },
+  {
+    name: "Honeycomb Name Sign", cat: "desk-office", img: "honeycomb-name-sign.png",
+    desc: "Two-color hexagon frame on a low stand with a name plate. The name is a setting in the source file. The sample says SAM.",
+    size: "About 110 mm tall assembled", time: "1 h 3 min (3 parts)", weight: "36.8 g all parts", price: "$20", filament: "PLA", status: "active"
+  },
+
+  // ---------- Desk Tidy & Fidget ----------
+  {
+    name: "Desk Cable Tidy - 5 Snap Slots", cat: "desk-tidy-fidget", img: "desk-cable-tidy.png",
+    desc: "Holds one row of 5 small coiled cables. Coils 11 to 14 mm thick snap into the flexible blades.",
+    size: "90 × 40 × 22 mm", time: "30 min", weight: "15 g", price: "$8", filament: "PLA", status: "active"
+  },
+  {
+    name: "Foldable Phone and Tablet Stand", cat: "desk-tidy-fidget", img: "foldable-phone-and-tablet-stand.png",
+    desc: "Three parts snap together with no glue or screws. It has two viewing angles and folds flat for a bag.",
+    size: "105 × 155 × 18 mm plate (3 parts)", time: "1 h 15 min", weight: "38 g", price: "$15", filament: "PLA", status: "active"
+  },
+  {
+    name: "Spiral Cone Fidget", cat: "desk-tidy-fidget", img: "spiral-cone-fidget.png",
+    desc: "One-piece cone with 3 spiral ridges. Prints base down, tip up. Good to roll between your palms.",
+    size: "34 × 34 × 59 mm", time: "45 min", weight: "9 g", price: "$6", filament: "PLA", status: "active"
+  },
+  {
+    name: "Keyring Spinner Ring", cat: "desk-tidy-fidget", img: "keyring-spinner-ring.png",
+    desc: "Print-in-place ring with a cone rotor that spins and cannot fall out. The keyring hole fits a standard split ring.",
+    size: "57 × 46 × 18 mm", time: "50 min", weight: "15 g", price: "$8", filament: "PLA", status: "active"
+  },
+  {
+    name: "Monitor Cable Clip", cat: "desk-tidy-fidget", img: "monitor-cable-clip.png",
+    desc: "Holds 3 cables. The thin flexing clip arms need PETG. In PLA they bend once and crack.",
+    size: "66 × 20 × 13 mm", filament: "PETG", status: "hold",
+    note: "PETG only. On hold for now."
+  },
+  {
+    name: "Gear Fidget Pair", cat: "desk-tidy-fidget", img: "gear-fidget-pair.png",
+    desc: "Two meshing gears (14 and 10 teeth) with top knobs. Turn one gear and the other turns. Prints in two colors.",
+    size: "77 × 47 × 14 mm", time: "35 min", weight: "18 g (both gears)", price: "$10", filament: "PLA", status: "active"
+  },
+  {
+    name: "Ratchet Clicker Fidget", cat: "desk-tidy-fidget", img: "ratchet-clicker-fidget.png",
+    desc: "Print-in-place 12-tooth clicker wheel in a ring. Turn the knob and it clicks once per tooth, both ways.",
+    size: "50 × 50 × 16 mm", time: "45 min", weight: "22 g", price: "$8", filament: "PLA", status: "active"
+  },
+  {
+    name: "Earbud Snap Case", cat: "desk-tidy-fidget", img: "earbud-snap-case.png",
+    desc: "Two-color snap case for wired earbuds, small chargers and USB drives. The lid clicks onto the base.",
+    size: "58 × 42 × 24 mm closed", time: "55 min", weight: "27 g (base + lid)", price: "$12", filament: "PLA", status: "active"
+  },
+  {
+    name: "SD Card Desk Holder", cat: "desk-tidy-fidget", img: "sd-card-desk-holder.png",
+    desc: "Holds 5 full-size SD cards and 3 microSD cards upright in a weighted base, with wide slot tops for easy drop-in.",
+    size: "78 × 38 × 9 mm", time: "45 min", weight: "26 g", price: "$10", filament: "PLA", status: "active"
+  },
+  {
+    name: "Clip Dish", cat: "desk-tidy-fidget", img: "clip-dish.png",
+    desc: "Two-color tray with a drop-in insert that splits it into 3 sections for paperclips, binder clips and pushpins.",
+    size: "84 × 54 × 16 mm tray; 79 × 49 × 10 mm insert", time: "1 h", weight: "29 g (tray + insert)", price: "$12", filament: "PLA", status: "active"
+  },
+
+  // ---------- Honey Helpers (all on hold) ----------
+  {
+    name: "Drip Catcher Collar", cat: "honey-helpers", img: "drip-catcher-collar.png",
+    desc: "Ring with a round trough that slips over the bottle neck and catches sticky drips that run down the bottle.",
+    size: "52 × 52 × 12 mm", time: "15 min", weight: "9 g", price: "$4", filament: "PETG", status: "hold",
+    note: "Honey Helpers set. On hold for now (PETG only)."
+  },
+  {
+    name: "Dipper Holder Cap Stand", cat: "honey-helpers", img: "dipper-holder-cap-stand.png",
+    desc: "Cap for the bottle neck with a C-clip post that holds a dipper upright. Drips fall onto a funnel and run back into the bottle.",
+    size: "37 × 37 × 74 mm", time: "35 min", weight: "11 g", price: "$7", filament: "PETG", status: "hold",
+    note: "Honey Helpers set. On hold for now (PETG only)."
+  },
+  {
+    name: "Tilted Bottle Cradle", cat: "honey-helpers", img: "tilted-bottle-cradle.png",
+    desc: "Small wedge with a V-groove. It tilts the bottle with the spout end lower, so honey moves toward the spout.",
+    size: "66 × 28 × 22 mm", time: "55 min", weight: "33 g", price: "$8", filament: "PLA", status: "hold",
+    note: "Honey Helpers set. On hold for now. PRINT_LIST lists this one as PLA."
+  },
+  {
+    name: "Honey Wiper Tool", cat: "honey-helpers", img: "honey-wiper-tool.png",
+    desc: "Flat scraper. One end has a curved scoop for the bottle neck; the other end wipes the threads and spout tip.",
+    size: "79 × 26 × 5 mm", time: "10 min", weight: "11 g", price: "$3", filament: "PETG", status: "hold",
+    note: "Honey Helpers set. On hold for now (PETG only)."
+  },
+  {
+    name: "Dipper Drip Saucer", cat: "honey-helpers", img: "dipper-drip-saucer.png",
+    desc: "Round saucer with a low center mound. The dipper head rests on the mound and drips fall into the ring moat around it.",
+    size: "72 × 72 × 14 mm", time: "40 min", weight: "26 g", price: "$5", filament: "PETG", status: "hold",
+    note: "Honey Helpers set. On hold for now (PETG only)."
+  },
+
+  // ---------- Tools ----------
+  {
+    name: "Hand-Crank Filament Transfer Winder", cat: "tools", img: "filament-winder.png",
+    desc: "Tabletop winder that moves filament from a full spool to an empty spool. Ten snap-fit PLA parts. No bolts, nuts or glue.",
+    size: "Largest part 240 × 235.8 × 8 mm", time: "About 17 h (full build)", weight: "About 450 g PLA (full build)", filament: "PLA", status: "active",
+    note: "Preview shows ghost spools for scale. The STLs do not include the spools."
+  },
+  {
+    name: "Double Toggle Switch Bridge", cat: "tools", img: "switch-cover.png",
+    desc: "One-piece snap-on cover that links two US toggle switches side by side. Flip either lever and both move together.",
+    size: "42 × 21.8 × 12 mm", time: "20–25 min", weight: "4.0–4.5 g", filament: "PLA", status: "active",
+    note: "Optional fit test: 6–8 min, about 1 g."
+  }
+];
+
+const CAT_LABEL = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+const CAT_LABEL_HH = Object.assign({}, CAT_LABEL, { "honey-helpers": "Honey Helpers" });
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function filamentClass(f) {
+  if (f === "PLA") return "pla";
+  if (f === "PETG") return "petg";
+  return "mixed";
+}
+
+function cardHTML(m) {
+  const hold = m.status === "hold";
+  const rows = [];
+  if (m.time) rows.push(["Print time", m.time]);
+  if (m.weight) rows.push(["Filament", m.weight]);
+  if (m.price) rows.push(["Price", m.price]);
+  if (m.size) rows.push(["Size", m.size]);
+  const meta = rows.length
+    ? `<dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+    : "";
+  return `<article class="card${hold ? " hold" : ""}" data-cat="${m.cat}">
+    <div class="thumb">
+      ${hold ? `<span class="onhold-flag">On hold</span>` : ""}
+      <img src="images/${esc(m.img)}" alt="${esc(m.name)} 3D model render" width="900" height="675" loading="lazy" decoding="async">
+    </div>
+    <div class="body">
+      <div class="badges">
+        <span class="badge ${filamentClass(m.filament)}">${esc(m.filament)}</span>
+        <span class="badge ${hold ? "hold" : "active"}">${hold ? "On hold" : "Active"}</span>
+      </div>
+      <div class="cat">${esc(CAT_LABEL_HH[m.cat] || m.cat)}</div>
+      <h2>${esc(m.name)}</h2>
+      <p class="desc">${esc(m.desc)}</p>
+      ${m.note ? `<p class="note">${esc(m.note)}</p>` : ""}
+      ${meta}
+    </div>
+  </article>`;
+}
+
+const grid = document.getElementById("grid");
+const filtersEl = document.getElementById("filters");
+const countEl = document.getElementById("count");
+let current = "all";
+
+const counts = {};
+MODELS.forEach(m => { counts[m.cat] = (counts[m.cat] || 0) + 1; });
+
+filtersEl.innerHTML = CATEGORIES.map(c => {
+  const n = c.id === "all" ? MODELS.length : (counts[c.id] || 0);
+  return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${esc(c.label)} <span>${n}</span></button>`;
+}).join("");
+
+grid.innerHTML = MODELS.map(cardHTML).join("");
+const cards = Array.from(grid.children);
+
+function applyFilter(cat) {
+  current = cat;
+  let shown = 0;
+  cards.forEach(card => {
+    const ok = cat === "all" || card.dataset.cat === cat;
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+  filtersEl.querySelectorAll(".chip").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cat === cat));
+  });
+  const holdCount = MODELS.filter(m => m.status === "hold").length;
+  countEl.textContent = cat === "all"
+    ? `Showing all ${shown} designs (${holdCount} on hold).`
+    : `Showing ${shown} ${CAT_LABEL_HH[cat] || cat} design${shown === 1 ? "" : "s"}.`;
+}
+
+filtersEl.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (btn) applyFilter(btn.dataset.cat);
+});
+
+applyFilter("all");
+</script>
+</body>
+</html>
