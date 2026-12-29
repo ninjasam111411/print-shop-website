@@ -50,6 +50,19 @@
     color: var(--muted);
     font-size: 0.74rem;
   }
+  header.site p.library-link { margin: 10px 0 0; }
+  header.site p.library-link a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  header.site p.library-link a:hover { background: #2f3944; }
+  header.site p.library-link a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   main { max-width: 1180px; margin: 0 auto; padding: 14px 12px 40px; }
   .filters {
     display: flex;
@@ -240,7 +253,8 @@
 <header class="site">
   <h1>Sam's 3D Print Shop</h1>
   <p>Desk helpers, gifts and fidgets. Made from PLA.</p>
-  <p class="version">Version 7 &middot; 29 December 2026</p>
+  <p class="version">Version 8 &middot; 29 December 2026</p>
+  <p class="library-link"><a href="library/">Browse the 920-model library</a></p>
 </header>
 
 <main>

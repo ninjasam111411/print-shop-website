@@ -1,0 +1,6 @@
+id,name,part_needed
+K-0025,Wall Bottle Opener,18 x 12 x 5 mm magnet (wall screws also not included)
+W-0006,Corner Brace,4 screws
+W-0033,Cable Tie Mount Block,2 screws or cable ties
+W-0062,Feather Board,clamp or M6 screws
+W-0088,Bench Pin,2 screws
