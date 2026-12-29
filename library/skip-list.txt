@@ -4,3 +4,122 @@ W-0006,Corner Brace,4 screws
 W-0033,Cable Tie Mount Block,2 screws or cable ties
 W-0062,Feather Board,clamp or M6 screws
 W-0088,Bench Pin,2 screws
+F-0072,Finger Skate Ramp,finger board
+F-0147,Dice Tower Small,die/dice
+F-0148,Card Flick Launcher,card
+F-0169,Bubble Wand,soap mix (bubble solution)
+F-0172,Desk Zen Rake,sand
+F-0214,Pocket Spirograph,pencil and paper
+F-0225,Pocket Toy Boat,water
+T-0005,Marble Run Tile,10 mm marbles
+T-0008,Dice Tower,dice
+T-0010,Catapult,rubber band; soft ball
+T-0030,Marble Ramp Corner,12 mm marbles or balls
+T-0031,Marble Ramp Straight,12 mm marbles or balls
+T-0034,Catapult Base,soft ball or pom-pom
+T-0043,Dice Cup,dice
+T-0055,Ramp Jump,toy cars
+T-0056,Spinning Coin Bank,coins
+T-0093,Toy Sand Mould,sand or clay
+T-0108,Mini Chess Set,chess board
+T-0124,Castle Dice Tower,dice
+T-0130,Marble Run Switch Track,10 mm ball
+T-0131,Marble Run Loop,10 mm ball
+T-0132,Ball Drop Tower,20 mm ball
+T-0137,Dice Cup and Tray,dice
+T-0139,Poker Chip Tray,39 mm poker chips
+T-0149,Bean Bag Toss Board,bean bags or soft balls
+T-0156,Spinning Top Arena,spinning tops
+T-0157,Snakes and Ladders Board,dice (T-0136 dice)
+K-0009,Fruit Fly Funnel Trap,wide-mouth jar and bait
+K-0020,Wall Spice Shelf,wall screws
+K-0022,Pot Lid Knob,M5 screw
+K-0024,Herb Drying Hanger,wall screws or hooks; string (for herb bundles)
+K-0120,LED Tea Light Holder,three LED tea lights
+K-0164,Incense Stick Holder,incense stick
+K-0172,Chopstick Helper,two chopsticks
+X-0065,Clothes Line Hook,clothesline cord
+X-0091,Shoe Bag Drawstring Toggle,shoe bag cord
+X-0099,Guy Line Tensioner,guy line or clothes line cord
+X-0136,Tarp Edge Clamp,tarp or tent fly fabric; guy line
+X-0137,Camp Toilet Paper Holder,toilet roll
+B-0001,Slotted Razor Holder,wall screws
+B-0002,Wall-Mounted Draining Toothbrush Cup,wall screws
+B-0004,Shower Double Hook,wall screws
+B-0005,Spare Toilet Roll Wall Peg,wall screws
+B-0009,Bottle-Neck Watering Spike,standard 28 mm PET bottle
+B-0014,Bottle-Mount Watering Can Rose,standard 28 mm PET bottle
+B-0015,Twine Tie Anchor Stake,garden twine
+B-0016,Garden Hose Jet Nozzle,garden hose; hose clamp (if needed)
+B-0017,Bee Hotel Tube Insert,wall screws
+B-0021,Herb Drying Ring,twine or string for herb bunches
+B-0046,Hose Guide Stake,garden hose
+B-0052,Herb Drying Rack Clip,twine
+B-0057,Rain Gauge Funnel,PET bottle (28 mm neck)
+B-0060,Bottle-Mount Bird Feeder,PET bottle (28 mm neck)
+B-0061,Butterfly House Slat Panel,twine
+B-0062,Ladybug Hibernation House,twine
+B-0064,Tomato Tie Ring Stake,garden twine
+B-0065,Netting Anchor Stake,garden netting or fleece
+B-0070,Hose Repair Splice,two cut garden hose ends
+B-0072,Hose Y-Splitter,two garden hoses and a tap hose
+B-0073,Bulb Forcing Insert,jar or vase
+B-0074,Seed Pour Spout,cut seed packet
+B-0090,Weed Fabric Ground Pegs,weed fabric or fleece
+B-0097,Garden Stake Joiner,garden stakes
+W-0003,Screwdriver Bit Holder,1/4 inch screwdriver bits
+W-0004,Wrench Rack,combination wrenches
+W-0013,Wall Hook Rack,wall screws
+W-0015,Pegboard Tool Hook,pegboard
+W-0016,Hex Key Step Stand,eight L-shaped hex keys
+W-0022,Screwdriver Bench Rack,screwdrivers
+W-0025,Bench Dustpan,bench brush
+W-0026,Hex Key Rack,L-shaped hex keys (1.5-8 mm)
+W-0027,Bit Tower Stand,1/4 inch screwdriver bits
+W-0028,Drill Bit Index Block,drill bits (1.5-10 mm)
+W-0032,Wire Strip Block,utility knife/blade; wire
+W-0034,Sandpaper Sheet Rack,sandpaper sheets
+W-0037,Plane Iron Stand,plane iron
+W-0038,Saw Blade Guard,hand saw
+W-0044,Clamp Pad Pair,clamps
+W-0047,Soldering Iron Stand,soldering iron; metal dish
+W-0048,Glue Stick Stand,7 and 11 mm hot glue sticks
+W-0050,Wall Tool Clip Pair,wall screws
+W-0051,Socket Holder Strip,"1/4, 3/8 and 1/2 inch drive sockets"
+W-0052,Screw Box Lid Catch,small parts box
+W-0053,Drawer Liner Clip,drawer liners (2-3 clips per drawer)
+W-0054,Pegboard Bin Bracket Pair,pegboard and small parts bins
+W-0055,Pegboard Screwdriver Ring,"screwdriver, pliers or small tool handle"
+W-0056,Bench Brush Holder,bench brush; wall screws
+W-0057,Pliers Rack,pliers
+W-0058,Nut Driver Stand,nut drivers
+W-0059,Glue Bottle Stand,PVA glue bottle
+W-0060,Caulk Cartridge Stand,caulk cartridge
+W-0061,Clamp Rack,"spring clamps, clothespins or small hand clamps"
+W-0063,Ruler Stop,steel ruler up to 30 mm wide
+W-0064,Awl Holster,awl or punch; wall screws
+W-0065,Multitool Sheath,folding multitool
+W-0066,Jigsaw Blade Stand,T-shank jigsaw blades
+W-0067,Router Bit Tray,1/4 and 1/2 inch router bits
+W-0068,Spokeshave Rest,spokeshave
+W-0070,Dust Hose Adapter,dust hose; tape (if loose)
+W-0071,Dustpan Wall Hanger,dustpan; wall screws
+W-0072,Drill Chuck Key Holder,drill chuck key; wall screws
+W-0073,Cord Wrap Clip,power cord or rope; mounting screws optional
+W-0074,Tape Roll Stand,masking or electrical tape
+W-0075,Bench Push Block,router or sander
+W-0076,Battery Storage Tray,AA/AAA batteries
+W-0077,Multimeter Probe Holder,multimeter probes
+W-0078,Meter Bench Stand,multimeter or cable tester
+W-0079,Spirit Level Wall Cradle Pair,spirit level; wall screws
+W-0080,Sharpening Stone Holder,sharpening stone (up to about 100 mm)
+W-0083,Car Fuse Puller,20 mm car fuses
+W-0084,Spray Can Cup Rack,spray cans
+W-0089,Tire Lever Pair,bicycle tire and tube
+W-0090,Drawer Divider Bracket Pair,divider board and drawer
+W-0092,Bin Bag Clip Pair,bin bag
+W-0094,Tile Spacer Set,tiles and tile adhesive
+W-0096,Stubby Bit Driver,1/4 inch screwdriver bit
+W-0097,Solder Spool Holder,solder spool
+W-0098,Cable Tie Tensioner,cable ties
+W-0100,Power Strip Cradle Pair,power strip (44-54 mm wide)
